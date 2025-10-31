@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Climate Tech Exit Lab — Landing Page</title>
+  <meta name="description" content="Precision training for founders, investors, and LPs: understand how climate companies actually exit and how to preserve impact through liquidity events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a1a1a;
+      --card:rgba(26,115,115,0.08);
+      --card-hover:rgba(26,115,115,0.15);
+      --text:#e8f4f4;
+      --muted:#a0c4c4;
+      --accent:#1a7373;
+      --accent-bright:#2d9999;
+      --accent-soft:#8fbc8f;
+      --accent-warm:#d4a574;
+      --white:#ffffff;
+      --spacing-xs:8px;
+      --spacing-sm:16px;
+      --spacing-md:24px;
+      --spacing-lg:32px;
+      --spacing-xl:48px;
+      --spacing-2xl:64px;
+      --radius-sm:8px;
+      --radius-md:12px;
+      --radius-lg:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; 
+      margin:0; 
+      background:var(--bg); 
+      color:var(--text); 
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+    }
+    .wrap{max-width:1200px;margin:0 auto;padding:var(--spacing-xl) var(--spacing-md)}
+    
+    /* Typography */
+    h1{font-size:48px;line-height:1.15;font-weight:700;margin-bottom:var(--spacing-sm)}
+    h2{font-size:32px;line-height:1.2;font-weight:700;margin-bottom:var(--spacing-sm)}
+    h3{font-size:24px;line-height:1.3;font-weight:600;margin-bottom:var(--spacing-xs)}
+    h4{font-size:18px;line-height:1.4;font-weight:600}
+    p.lead{color:var(--muted);font-size:19px;line-height:1.6;margin-top:var(--spacing-sm)}
+    .body-lg{font-size:18px;line-height:1.6}
+    .text-muted{color:var(--muted)}
+    .text-small{font-size:14px}
+    
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .hero-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: var(--spacing-xl) var(--spacing-md);
+      padding-top: calc(var(--spacing-2xl) + 40px); /* Prevents header overlap */
+    }
+    .hero-content h1 {
+        font-size: 64px;
+        line-height: 1.1;
+        margin-bottom: var(--spacing-sm);
+        text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .hero-content p.lead {
+        font-size: 22px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Header & Nav */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: var(--spacing-md);
+      z-index: 100; 
+      background: rgba(10, 26, 26, 0.5);
+      backdrop-filter: blur(8px);
+    }
+    .header-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .brand{display:flex;align-items:center;gap:var(--spacing-sm)}
+    .logo{
+      width:52px;height:52px;border-radius:var(--radius-md);
+      background:linear-gradient(135deg,var(--accent-bright),var(--accent-soft));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:20px;color:#0a1a1a;
+      box-shadow:0 8px 24px rgba(29,153,153,0.3);
+    }
+    .brand-text h1{font-size:18px;font-weight:700;margin:0;line-height:1.2;color:var(--text);}
+    .brand-text p{font-size:13px;color:var(--muted);margin:2px 0 0}
+    
+    /* Buttons & Links */
+    .btn{
+      background:var(--accent-bright);color:#0a1a1a;padding:14px 24px;
+      border-radius:var(--radius-md);border:0;font-weight:600;font-size:15px;
+      cursor:pointer;transition:all 0.2s ease;display:inline-block;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(29,153,153,0.4)}
+    .btn.ghost{
+      background:transparent;border:2px solid var(--accent);
+      color:var(--accent-bright);
+    }
+    .btn.ghost:hover{
+      background:rgba(26,115,115,0.15);border-color:var(--accent-bright);
+      transform:translateY(-1px);
+    }
+
+    /* Cards & Sections */
+    section{margin-bottom:var(--spacing-2xl)}
+    .section-header{text-align:center;margin-bottom:var(--spacing-xl);max-width:800px;margin-left:auto;margin-right:auto}
+    .intro-paragraph {
+      max-width: 900px;
+      margin: 0 auto var(--spacing-2xl);
+      padding: 0 var(--spacing-md);
+      text-align: left;
+    }
+    .card{
+      background:var(--card);padding:var(--spacing-lg);
+      border-radius:var(--radius-lg);border:1px solid rgba(255,255,255,0.05);
+    }
+    .card p{color:var(--muted);margin-top:var(--spacing-sm);line-height:1.6}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-lg)}
+    .cta-row{display:flex;gap:var(--spacing-sm);margin-top:var(--spacing-md);flex-wrap:wrap}
+    
+    /* Features (Pillars) */
+    .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--spacing-md);margin-top:var(--spacing-md)}
+    .feature{
+      background:rgba(26,115,115,0.08);padding:var(--spacing-md);border-radius:var(--radius-md);
+      border:1px solid rgba(29,153,153,0.2);cursor:pointer;transition:all 0.3s ease;
+    }
+    .feature:hover{background:rgba(26,115,115,0.15);border-color:var(--accent-bright);transform:translateY(-2px);}
+    .feature.expanded{background:rgba(26,115,115,0.15);border-color:var(--accent-bright);}
+    .feature-header{display:flex;justify-content:space-between;align-items:start;gap:var(--spacing-sm)}
+    .feature-title{flex:1}
+    .feature strong{display:block;color:var(--white);margin-bottom:var(--spacing-xs);font-size:16px}
+    .expand-icon{color:var(--accent-bright);font-size:20px;line-height:1;transition:transform 0.3s ease;flex-shrink:0;}
+    .feature.expanded .expand-icon{transform:rotate(45deg)}
+    .feature .short-desc{color:var(--muted);font-size:14px;line-height:1.5}
+    .feature .full-desc{
+      color:var(--muted);font-size:15px;line-height:1.6;margin-top:var(--spacing-sm);
+      padding-top:var(--spacing-sm);border-top:1px solid rgba(29,153,153,0.2);display:none;
+    }
+    .feature.expanded .short-desc{display:none}
+    .feature.expanded .full-desc{display:block}
+    
+    /* Programs */
+    .programs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-md)}
+    .prog{
+      background:var(--card);padding:var(--spacing-lg);border-radius:var(--radius-md);
+      border:1px solid rgba(255,255,255,0.05);transition:all 0.25s ease;
+    }
+    .prog:hover{background:var(--card-hover);transform:translateY(-2px);}
+    .prog h4{margin-bottom:var(--spacing-sm);color:var(--accent-bright)}
+    .prog p{color:var(--muted);font-size:15px;line-height:1.5;margin:0}
+    
+    /* CTA Banner */
+    .cta-banner{
+      background:linear-gradient(135deg,rgba(29,153,153,0.12),rgba(143,188,143,0.1));
+      padding:var(--spacing-xl);border-radius:var(--radius-lg);display:flex;align-items:center;
+      justify-content:space-between;border:1px solid rgba(29,153,153,0.3);
+      gap:var(--spacing-md);flex-wrap:wrap;
+    }
+    .cta-banner h3{margin:0;color:var(--white)}
+    .cta-banner p{color:var(--muted);margin:var(--spacing-xs) 0 0;font-size:15px}
+    
+    /* Footer */
+    footer{
+      margin-top:var(--spacing-2xl);padding:var(--spacing-xl) 0;
+      border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;
+      justify-content:space-between;flex-wrap:wrap;gap:var(--spacing-md);
+    }
+    footer .brand-footer{font-weight:600;font-size:16px;margin-bottom:var(--spacing-xs)}
+    
+    /* Modal */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+      background:rgba(10,26,26,0.92);backdrop-filter:blur(8px);z-index:100;
+      padding:var(--spacing-md);
+    }
+    .modal.open{display:flex}
+    .modal .panel{
+      width:100%;max-width:600px;background:linear-gradient(180deg,#0d1f1f,#0a1a1a);
+      padding:var(--spacing-xl);border-radius:var(--radius-lg);border:1px solid rgba(29,153,153,0.3);
+      box-shadow:0 24px 48px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:var(--spacing-md)}
+    .modal-header h3{margin:0}
+    .close{
+      background:transparent;border:0;color:var(--muted);cursor:pointer;
+      font-size:24px;padding:0;line-height:1;transition:color 0.2s;
+    }
+    .close:hover{color:var(--white)}
+    
+    /* Form */
+    .form-embed {
+      width: 100%;
+      height: 500px; /* Adjusted height for the Google Form embed */
+      border: none;
+      background: transparent;
+    }
+    
+    /* Utility */
+    .mt-sm{margin-top:var(--spacing-sm)}
+    .text-center{text-align:center;}
+    
+    /* Responsive */
+    @media (max-width:900px){
+      h1{font-size:36px}
+      h2{font-size:28px}
+      .grid-2{grid-template-columns:1fr}
+      .programs{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:1fr}
+      .wrap{padding:var(--spacing-lg) var(--spacing-sm)}
+      .cta-banner{flex-direction:column;align-items:flex-start}
+      footer{flex-direction:column;text-align:center}
+      .hero-content h1 { font-size: 48px; }
+      header { padding: var(--spacing-sm) var(--spacing-md); }
+    }
+    
+    @media (max-width:640px){
+      h1{font-size:32px}
+      .form-row{flex-direction:column}
+      .btn{width:100%;text-align:center}
+      .hero-content { padding: var(--spacing-md); }
+      .hero-content h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero-section">
+    <video class="hero-bg" autoplay loop muted playsinline preload="metadata">
+      <source src="https://res.cloudinary.com/dialhpycd/video/upload/f_webm/v1759684354/90877-629483574_small_c3wqdt.webm" type="video/webm">
+      <source src="https://res.cloudinary.com/dialhpycd/video/upload/v1759684354/90877-629483574_small_c3wqdt.mp4" type="video/mp4">
+      <img src="https://res.cloudinary.com/dialhpycd/video/upload/v1759684354/90877-629483574_small_c3wqdt.jpg" alt="Climate Tech Animation">
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <header>
+      <div class="wrap header-wrap">
+        <div class="brand">
+          <div class="logo">CT</div>
+          <div class="brand-text">
+            <h1>Climate Tech Exit Lab</h1>
+            <p>Precision training for climate exits</p>
+          </div>
+        </div>
+        <nav>
+          <button class="btn" id="openModal">Request Invite</button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero-content">
+      <h1>Master climate company exits and preserve impact through liquidity</h1>
+      <p class="lead">A modular program teaching LPs, GPs, and founders the exit mechanics specific to climate sectors — infrastructure transitions, regulatory diligence, and impact-preserving deal structures.</p>
+      <div class="cta-row" style="justify-content: center;">
+        <button class="btn" id="downloadBrochure">Download Program Brief</button>
+        <button class="btn ghost" id="contactUs">Explore Partnership</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <section class="intro-paragraph">
+        <p>The Climate Tech Exit Lab is an educational initiative designed to provide founders, investors, and limited partners with the specialized knowledge needed to navigate liquidity events within the climate sector. We address the unique challenges of climate companies, which often have asset-heavy models, depend on complex regulations, and require long-term mission alignment. Our program uses real-world case studies and hands-on simulations to demystify climate-specific exit paths, from the VC-to-infrastructure transition to strategic acquisitions by corporate buyers and public market offerings. The goal is to build fluency around the transaction mechanics that are critical for maximizing value and preserving long-term impact through an exit.</p>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>The Six Pillars of Climate Exits</h2>
+          <p class="text-muted">A shared framework that makes climate exits legible across investors and founders</p>
+        </div>
+        
+        <div class="feature-grid">
+          <div class="feature" data-pillar="1">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Exit Path Taxonomy</strong>
+                <div class="short-desc">Three distinct paths: VC→Infrastructure, Strategic M&A, and Public Markets</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p><strong>The VC-to-Infrastructure Transition:</strong> Asset-heavy businesses reach a point where VC funding creates unnecessary dilution. Once technology risk is retired and business models are proven at scale, infrastructure funds become appropriate capital sources. This transition creates exit opportunities for early investors through recapitalization or acquisition.</p>
+              <p style="margin-top:12px"><strong>Key indicators:</strong> Predictable cash flows from contracted revenue, technology de-risked through multiple deployments, regulatory approvals secured, and balance sheet capacity for project-level debt.</p>
+              <p style="margin-top:12px"><strong>Strategic Acquisition:</strong> Utilities, energy majors, and industrial companies acquire climate tech to accelerate decarbonization goals. These buyers think in decades and evaluate through regulatory and operational integration lenses.</p>
+              <p style="margin-top:12px"><strong>Public Markets:</strong> IPOs remain viable for companies with clean recurring revenue, demonstrated unit economics, and sufficient scale—though the bar has risen significantly post-2021.</p>
+            </div>
+          </div>
+
+          <div class="feature" data-pillar="2">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Macro Environment Mapping</strong>
+                <div class="short-desc">Interest rates, policy timing, carbon markets, and capital availability</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p><strong>Interest Rate Environment:</strong> Infrastructure buyers use leverage to acquire assets. When rates rise, acquisition capacity contracts and valuations compress. When rates decline, M&A activity accelerates.</p>
+              <p style="margin-top:12px"><strong>Policy Implementation Cycles:</strong> IRA, state renewable mandates, carbon pricing mechanisms create windows where certain solutions become more valuable. Understanding when implementation actually happens versus when legislation passes shapes exit timing.</p>
+              <p style="margin-top:12px"><strong>Carbon Market Maturation:</strong> As voluntary and compliance carbon markets develop infrastructure, companies involved in carbon removal, avoidance, or accounting become more valuable to buyers managing carbon exposure.</p>
+              <p style="margin-top:12px"><strong>Capital Availability:</strong> The amount of capital deployed into climate tech fluctuates based on market conditions, policy environment, and previous vintage performance—directly affecting exit multiples.</p>
+            </div>
+          </div>
+
+          <div class="feature" data-pillar="3">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Buyer Psychology & Diligence</strong>
+                <div class="short-desc">What climate buyers scrutinize versus what they ignore</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p><strong>Heavily Scrutinized:</strong></p>
+              <ul style="margin:8px 0 0 20px;color:var(--muted)">
+                <li>Technology deployment risk and proven performance across installations</li>
+                <li>Regulatory & permitting status and future expansion requirements</li>
+                <li>Revenue quality: contracted cash flows vs. merchant exposure, offtake terms</li>
+                <li>Team continuity requirements (often 2-5 year retention needed)</li>
+              </ul>
+              <p style="margin-top:12px"><strong>Less Important Than Expected:</strong> Pure SaaS metrics for hardware-inclusive businesses, traditional tech org structures, consumer brand strength for B2B infrastructure plays.</p>
+            </div>
+          </div>
+
+          <div class="feature" data-pillar="4">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Deal Structure Mechanics</strong>
+                <div class="short-desc">Earnouts, staged acquisitions, asset vs equity purchases</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p>Climate tech M&A often involves structures unfamiliar to traditional tech operators:</p>
+              <ul style="margin:8px 0 0 20px;color:var(--muted)">
+                <li><strong>Staged acquisitions:</strong> Minority stake purchases with paths to full acquisition tied to milestones</li>
+                <li><strong>Asset vs. equity purchases:</strong> Infrastructure buyers sometimes acquire project portfolios rather than entire companies</li>
+                <li><strong>Earnouts tied to physical deployment:</strong> Payment structures linked to deployment targets or operational performance</li>
+                <li><strong>Tax equity & partnership structures:</strong> How these financing mechanisms affect acquisition mechanics</li>
+                <li><strong>Partial exits & recapitalizations:</strong> Early investors exit while founders retain ownership and operational control</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature" data-pillar="5">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Portfolio Construction</strong>
+                <div class="short-desc">Exit timelines, sector correlation, and buyer exposure strategies</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p><strong>For Investors:</strong> Build portfolios intentionally structured for exits across different market conditions. Balance different exit timeline profiles, diversify across sector correlations, and manage strategic versus financial buyer exposure.</p>
+              <p style="margin-top:12px">Understanding exit paths enables better follow-on investment decisions, board guidance on timing, and strategic buyer cultivation.</p>
+              <p style="margin-top:12px"><strong>Key Considerations:</strong> Exit timelines vary dramatically by sector—solar deployment vs. carbon accounting vs. agriculture tech all have different liquidity profiles and buyer landscapes.</p>
+            </div>
+          </div>
+
+          <div class="feature" data-pillar="6">
+            <div class="feature-header">
+              <div class="feature-title">
+                <strong>Impact Integrity at Exit</strong>
+                <div class="short-desc">Mission-locks, impact-linked earnouts, and governance preservation</div>
+              </div>
+              <div class="expand-icon">+</div>
+            </div>
+            <div class="full-desc">
+              <p>Ensure climate and social objectives are preserved through liquidity events—not an afterthought, but a core exit design principle.</p>
+              <p style="margin-top:12px"><strong>Mechanisms include:</strong></p>
+              <ul style="margin:8px 0 0 20px;color:var(--muted)">
+                <li><strong>Mission-locks:</strong> Contractual requirements that preserve climate mission post-acquisition</li>
+                <li><strong>Impact-linked earnouts:</strong> Payment structures tied to continued achievement of climate goals</li>
+                <li><strong>Governance provisions:</strong> Board seats, operating agreements, or veto rights on decisions affecting climate impact</li>
+                <li><strong>Transparency requirements:</strong> Ongoing reporting and measurement of climate outcomes</li>
+              </ul>
+              <p style="margin-top:12px">These aren't just feel-good additions—they're negotiated transaction terms that protect the work founders and early investors built.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Program Formats</h2>
+        <div class="programs">
+          <div class="prog">
+            <h4>Lunch & Learn</h4>
+            <p>45–60 minutes</p>
+            <p class="mt-sm">High-level overview + 1 case study. Ideal for advisory boards, accelerator cohorts, and LP briefings.</p>
+          </div>
+          <div class="prog">
+            <h4>Full-Day Intensive</h4>
+            <p>8 hours</p>
+            <p class="mt-sm">Sector-specific exit analysis, working sessions, and board-level frameworks for investors and founders.</p>
+          </div>
+          <div class="prog">
+            <h4>3-Day Simulation</h4>
+            <p>Immersive workshop</p>
+            <p class="mt-sm">Live simulation with mock negotiations, buyer panels, and repeatable exit playbooks.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid-2">
+          <div class="card">
+            <h3>For Founders</h3>
+            <p>Learn to build exit optionality into your business from day one:</p>
+            <ul class="stats-list">
+              <li>Cap table decisions that preserve exit flexibility</li>
+              <li>Buyer cultivation plans and relationship mapping</li>
+              <li>18-month exit roadmaps with milestone tracking</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>For Investors & LPs</h3>
+            <p>Develop frameworks to evaluate and accelerate portfolio exits:</p>
+            <ul class="stats-list">
+              <li>Sector-specific exit playbooks and timing signals</li>
+              <li>Diligence checklists for infrastructure readiness</li>
+              <li>Portfolio-level liquidity mapping and diversification</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="cta-banner">
+          <div>
+            <h3>Partner with the Exit Lab</h3>
+            <p>Co-develop case studies, host sessions, or sponsor programming for your portfolio companies and LP network.</p>
+          </div>
+          <button class="btn" id="partnerContact">Start Conversation</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>
+        <div class="brand-footer">The Climate Tech Exit Lab</div>
+        <div class="text-muted text-small">Making climate exits legible for founders, investors, and LPs</div>
+      </div>
+      <div>
+        <button class="btn ghost" id="emailContact">kmeeks@blacktechcapital.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="panel">
+      <div class="modal-header">
+        <div>
+          <h3>Request Program Access</h3>
+          <p class="text-muted text-small">We'll follow up within 2 business days</p>
+        </div>
+        <button class="close" id="closeModal">×</button>
+      </div>
+      <iframe class="form-embed" src="https://docs.google.com/forms/d/e/1FAIpQLSc_mMMs0gSRprX6QlSXzyRbrSeuNXfa23UliSQxqF8ez9SH9Q/viewform?usp=header" style="height: 550px;"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+
+    function openModal() { modal.classList.add('open'); }
+    function closeModal() { modal.classList.remove('open'); }
+
+    document.getElementById('openModal').addEventListener('click', openModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('partnerContact').addEventListener('click', openModal);
+    document.getElementById('contactUs').addEventListener('click', openModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Expandable pillars
+    document.querySelectorAll('.feature').forEach(feature => {
+      feature.addEventListener('click', () => {
+        const isExpanded = feature.classList.contains('expanded');
+        document.querySelectorAll('.feature').forEach(f => f.classList.remove('expanded'));
+        if (!isExpanded) {
+          feature.classList.add('expanded');
+        }
+      });
+    });
+    
+    // Download Brochure button
+    document.getElementById('downloadBrochure').addEventListener('click', () => {
+      window.open('https://drive.google.com/file/d/1_wf7K0SdwrdNGbF-cq96MKSOn7CTwV8t/view?usp=sharing', '_blank');
+    });
+
+    document.getElementById('emailContact').addEventListener('click', () => {
+      window.location.href = 'mailto:kmeeks@blacktechcapital.com';
+    });
+  </script>
+</body>
+</html>
